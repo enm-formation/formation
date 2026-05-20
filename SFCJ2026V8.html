@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>ENM FORMATION</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #0284c7;
+      --success: #059669;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --radius-xl: 28px;
+      --radius-lg: 18px;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .app {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      gap: 24px;
+      padding: 32px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, #020617, #0f172a 55%, #075985);
+      color: #ffffff;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.22);
+      right: -80px;
+      top: -80px;
+      filter: blur(2px);
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 14px;
+      font-size: clamp(1.68rem, 4vw, 3.84rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.2vw, 24px);
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .logo-frame {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(132px, 18vw, 232px);
+      min-height: clamp(66px, 8.2vw, 102px);
+      border-radius: 24px;
+      padding: 12px;
+      background: #ffffff;
+      box-shadow: 0 18px 38px rgba(2, 6, 23, 0.28);
+    }
+
+    .enm-logo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 86px;
+      object-fit: contain;
+    }
+
+    .enm-logo text {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38em;
+      width: fit-content;
+      margin-bottom: 0;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .brand-main {
+      display: inline-block;
+      color: #e0f2fe;
+      letter-spacing: 0.08em;
+      text-shadow: 0 12px 30px rgba(14, 165, 233, 0.35);
+    }
+
+    .brand-sub {
+      display: inline-block;
+      width: fit-content;
+      border-radius: 0;
+      padding: 0;
+      background: transparent;
+      color: #e0f2fe;
+      font-size: 1em;
+      letter-spacing: 0.08em;
+      box-shadow: none;
+    }
+
+    .hero-reference {
+      display: inline-flex;
+      width: fit-content;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      background: transparent;
+      color: #ffffff;
+      font-size: 0.319rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      backdrop-filter: none;
+    }
+
+    .application-follow {
+      display: block;
+      width: fit-content;
+      margin: 6px 0 0;
+      color: #7dd3fc;
+    }
+
+    .hero-text {
+      max-width: 780px;
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .stats {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .stat-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat-card span:first-child {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .stat-card strong {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #86efac;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 20px 0;
+      padding: 10px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.88);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+      backdrop-filter: blur(16px);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 0;
+      border-radius: 16px;
+      padding: 11px 15px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 0.92rem;
+      font-weight: 800;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+      background: #cbd5e1;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.22);
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 22px;
+    }
+
+    .panel {
+      border-radius: var(--radius-xl);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .title-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 900;
+      outline: none;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label,
+    .field-label {
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 850;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 13px;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: border 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .link-field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .link-field-row .btn {
+      margin: 0;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .link-access[aria-disabled="true"] {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .tracking-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      margin-top: 8px;
+      color: #075985;
+      font-weight: 900;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      background: var(--primary);
+      color: white;
+      font-weight: 850;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--primary-light);
+    }
+
+    .btn.secondary {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: #334155;
+    }
+
+    .btn.secondary:hover {
+      background: #f8fafc;
+    }
+
+    .btn.danger {
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .btn.danger:hover {
+      background: #fecaca;
+    }
+
+    .session-card {
+      margin-top: 16px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #f8fafc;
+    }
+
+    .session-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .session-title-row h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .summary-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      margin-top: 12px;
+    }
+
+    .summary-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .summary-card small {
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .session-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .session-pill {
+      border-radius: 18px;
+      background: #eef6ff;
+      border: 1px solid #bfdbfe;
+      padding: 13px;
+      font-size: 0.94rem;
+    }
+
+    .session-pill a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #075985;
+      font-weight: 900;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .empty-state {
+      padding: 30px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 22px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .calendar-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .calendar-tools .field {
+      max-width: 190px;
+    }
+
+    .month-section {
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .month-title {
+      margin: 0;
+      padding: 16px 18px;
+      background: #0f172a;
+      color: white;
+      text-transform: capitalize;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+    }
+
+    .day-cell {
+      min-height: 122px;
+      padding: 9px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .day-cell.has-training {
+      background: #eff6ff;
+      box-shadow: inset 0 0 0 2px #38bdf8;
+    }
+
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: #334155;
+      font-size: 0.8rem;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    .day-week {
+      color: #94a3b8;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .day-training {
+      display: block;
+      margin-top: 5px;
+      border-radius: 10px;
+      padding: 7px;
+      background: #0f172a;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .day-training span {
+      display: block;
+      color: #bae6fd;
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 850px;
+      border-collapse: collapse;
+      background: white;
+      font-size: 0.92rem;
+    }
+
+    th,
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .notes-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 22px;
+    }
+
+    .note-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #ffffff;
+    }
+
+    .note-content {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      gap: 4px;
+    }
+
+    .note-item p {
+      margin: 0;
+      font-weight: 750;
+    }
+
+    .note-deadline {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .note-checkbox {
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .note-item.completed {
+      opacity: 0.45;
+      transform: translateX(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 24px;
+      background: white;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+      font-size: 0.92rem;
+    }
+
+    .desktop-only {
+      display: inline;
+    }
+
+    .footer-reference {
+      font-size: 45.5%;
+    }
+
+    @media (max-width: 1050px) {
+      .hero,
+      .module-layout,
+      .notes-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-header {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app {
+        padding: 12px;
+      }
+
+      .hero,
+      .panel {
+        padding: 20px;
+        border-radius: 26px;
+      }
+
+      .tabs-wrap {
+        border-radius: 20px;
+      }
+
+      .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tab-btn {
+        white-space: nowrap;
+      }
+
+      .brand-lockup {
+        gap: 10px;
+      }
+
+      .logo-frame {
+        width: 128px;
+        min-height: 62px;
+        border-radius: 18px;
+        padding: 9px;
+      }
+
+      .brand-title {
+        font-size: clamp(1.16rem, 6.4vw, 1.88rem);
+        gap: 0.38em;
+      }
+
+      .brand-sub {
+        padding: 6px 10px 7px;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .link-field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .calendar-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-cell {
+        min-height: auto;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .desktop-only {
+        display: none;
+      }
+    }
+
+
+    /* ===== Responsive renforcé : smartphone + tablette ===== */
+    img,
+    svg,
+    video,
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    html,
+    body {
+      overflow-x: hidden;
+    }
+
+    .tabs,
+    .table-wrap,
+    .calendar-grid {
+      scrollbar-width: thin;
+    }
+
+    .tabs::-webkit-scrollbar,
+    .table-wrap::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .tabs::-webkit-scrollbar-thumb,
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .btn,
+      .tab-btn,
+      input,
+      textarea,
+      select,
+      .note-checkbox,
+      .session-open-link {
+        min-height: 44px;
+      }
+
+      .btn:hover,
+      .tab-btn:hover {
+        transform: none;
+      }
+    }
+
+    @media (min-width: 761px) and (max-width: 1180px) {
+      .app {
+        padding: 18px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .status {
+        grid-column: 1 / -1;
+      }
+
+      .module-layout,
+      .notes-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 24px;
+      }
+
+      .calendar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .day-cell {
+        min-height: 112px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --radius-xl: 22px;
+        --radius-lg: 16px;
+      }
+
+      body {
+        line-height: 1.45;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .app {
+        width: 100%;
+        padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      }
+
+      .hero {
+        gap: 18px;
+        padding: 18px;
+        border-radius: 24px;
+      }
+
+      .hero::after {
+        width: 190px;
+        height: 190px;
+        right: -70px;
+        top: -70px;
+      }
+
+      .brand-lockup {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .brand-title {
+        display: flex;
+        flex-direction: row;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.38em;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1;
+      }
+
+      .brand-main,
+      .brand-sub {
+        letter-spacing: 0.055em;
+      }
+
+      .hero-reference {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        border-radius: 0;
+        font-size: 0.261rem;
+      }
+
+      .hero-text {
+        font-size: 0.92rem;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-card {
+        padding: 14px;
+        border-radius: 18px;
+      }
+
+      .stat-card strong {
+        font-size: 1.45rem;
+      }
+
+      .tabs-wrap {
+        top: 8px;
+        margin: 12px 0;
+        padding: 8px;
+        border-radius: 18px;
+      }
+
+      .tabs {
+        gap: 7px;
+        scroll-snap-type: x proximity;
+      }
+
+      .tab-btn {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        padding: 10px 13px;
+        border-radius: 14px;
+        font-size: 0.88rem;
+      }
+
+      .panel {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .panel-header,
+      .session-title-row,
+      .calendar-tools,
+      .footer {
+        align-items: stretch;
+      }
+
+      .title-input {
+        font-size: clamp(1.35rem, 7vw, 1.85rem);
+      }
+
+      input,
+      textarea,
+      select {
+        font-size: 16px;
+        border-radius: 14px;
+        padding: 12px;
+      }
+
+      textarea {
+        min-height: 88px;
+      }
+
+      .btn-row,
+      .session-title-row,
+      .calendar-tools {
+        flex-direction: column;
+      }
+
+      .btn,
+      .link-field-row .btn,
+      .session-title-row .btn,
+      .footer .btn {
+        width: 100%;
+      }
+
+      .session-card,
+      .summary-card,
+      .session-pill,
+      .note-item {
+        border-radius: 18px;
+      }
+
+      .note-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .note-content {
+        min-width: 0;
+      }
+
+      .delete-note {
+        flex-basis: 100%;
+      }
+
+      .calendar-tools .field {
+        max-width: none;
+      }
+
+      .month-section {
+        border-radius: 22px;
+      }
+
+      .month-title {
+        padding: 14px 15px;
+        font-size: 1rem;
+      }
+
+      .calendar-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-cell {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+        min-height: auto;
+        padding: 10px;
+      }
+
+      .day-head {
+        flex-direction: column;
+        gap: 2px;
+        margin: 0;
+      }
+
+      .day-training {
+        margin-top: 0;
+        padding: 8px;
+      }
+
+      .table-wrap {
+        overflow: visible;
+        border: 0;
+      }
+
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      table {
+        min-width: 0;
+        background: transparent;
+      }
+
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      tbody {
+        display: grid;
+        gap: 12px;
+      }
+
+      tr {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+      }
+
+      td {
+        display: grid;
+        grid-template-columns: minmax(108px, 0.45fr) minmax(0, 1fr);
+        gap: 12px;
+        padding: 11px 13px;
+        border-bottom: 1px solid var(--line);
+        word-break: break-word;
+      }
+
+      td:last-child {
+        border-bottom: 0;
+      }
+
+      td::before {
+        color: #64748b;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      td:nth-child(1)::before { content: "Module"; }
+      td:nth-child(2)::before { content: "Formation"; }
+      td:nth-child(3)::before { content: "Date"; }
+      td:nth-child(4)::before { content: "Lieu"; }
+      td:nth-child(5)::before { content: "Formateur 1"; }
+      td:nth-child(6)::before { content: "Formateur 2"; }
+      td:nth-child(7)::before { content: "Suivi"; }
+
+      td[colspan] {
+        display: block;
+        text-align: center;
+      }
+
+      td[colspan]::before {
+        content: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-lockup {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+
+      .logo-frame {
+        width: 108px;
+        min-height: 56px;
+        border-radius: 16px;
+      }
+
+      .brand-title {
+        font-size: clamp(1rem, 7.2vw, 1.52rem);
+      }
+
+      .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+        line-height: 1.12;
+      }
+
+      .field-grid {
+        gap: 12px;
+      }
+
+      .day-cell {
+        grid-template-columns: 58px minmax(0, 1fr);
+      }
+
+      td {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    @media print {
+      .tabs-wrap,
+      .btn,
+      .footer,
+      input,
+      textarea,
+      select {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+      }
+
+      .app {
+        padding: 0;
+      }
+
+      .view {
+        display: block !important;
+        break-before: page;
+      }
+
+      .panel,
+      .hero,
+      .month-section {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <section>
+        <div class="brand-lockup">
+          <span class="logo-frame" aria-label="Logo officiel ENM">
+            <svg class="enm-logo" role="img" aria-labelledby="enmLogoTitle enmLogoDesc" viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg">
+              <title id="enmLogoTitle">Logo ENM</title>
+              <desc id="enmLogoDesc">Logo de l'École nationale de la magistrature.</desc>
+              <rect width="640" height="235" rx="18" fill="#ffffff"/>
+              <g transform="translate(30 23)">
+                <path d="M34 28 C55 10 78 15 91 35 C67 29 50 38 39 57 C30 72 20 84 8 94 C16 72 16 48 34 28Z" fill="#8b8176" opacity="0.96"/>
+                <path d="M29 76 C47 60 68 59 87 73 C66 75 54 91 52 116 C50 145 37 169 14 183 C23 151 16 104 29 76Z" fill="#ef2f2a" opacity="0.98"/>
+                <path d="M91 76 C112 62 134 66 151 83 C129 82 116 97 113 122 C110 151 95 174 72 188 C84 156 75 105 91 76Z" fill="#ef2f2a" opacity="0.98"/>
+                <path d="M58 48 C75 56 86 75 85 99 C84 124 77 145 82 177 C63 156 52 128 56 101 C60 78 50 62 58 48Z" fill="#756d66" opacity="0.98"/>
+                <path d="M61 8 C79 0 96 4 107 18 C89 15 78 22 70 40 C62 33 58 22 61 8Z" fill="#756d66" opacity="0.9"/>
+              </g>
+              <text x="202" y="96" fill="#82786e" font-size="90" font-weight="500" letter-spacing="8">ENM</text>
+              <text x="205" y="145" fill="#82786e" font-family="Arial, Helvetica, sans-serif" font-size="27" letter-spacing="8">ÉCOLE NATIONALE</text>
+              <text x="205" y="183" fill="#82786e" font-family="Arial, Helvetica, sans-serif" font-size="27" letter-spacing="2">de la MAGISTRATURE</text>
+            </svg>
+          </span>
+          <h1 class="brand-title" aria-label="ENM FORMATION">
+            <span class="brand-main">ENM</span>
+            <span class="brand-sub">FORMATION</span>
+          </h1>
+        </div>
+        <p class="hero-text hero-reference">APP N 00012 V7 - Yohann NGUYEN</p>
+        <p class="eyebrow application-follow">Application de suivi</p>
+      </section>
+      <aside class="stats" aria-label="Indicateurs de suivi">
+        <div class="stat-card"><span>Modules renseignés</span><strong id="statModules">0/10</strong></div>
+        <div class="stat-card"><span>Dates de formation</span><strong id="statSessions">0</strong></div>
+        <div class="stat-card"><span>Tâches restantes</span><strong id="statNotes">0</strong></div>
+        <span class="status" id="saveStatus">● Synchronisé</span>
+      </aside>
+    </header>
+
+    <nav class="tabs-wrap" aria-label="Navigation principale">
+      <div class="tabs" id="tabs"></div>
+    </nav>
+
+    <main id="views"></main>
+
+    <footer class="footer">
+      <span>ENM FORMATION — <span class="footer-reference">APP N 00012 V7 - Yohann NGUYEN</span> — fichier HTML autonome compatible PC, iOS et Android.</span>
+      <button class="btn danger" type="button" id="resetBtn">Réinitialiser les données</button>
+    </footer>
+  </div>
+
+  <template id="moduleTemplate">
+    <section class="view module-view">
+      <div class="module-layout">
+        <article class="panel">
+          <div class="panel-header">
+            <div style="flex:1; width:100%;">
+              <p class="eyebrow" style="color:#64748b;">Module</p>
+              <input class="title-input module-title" aria-label="Nom de la formation" />
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>Description / objectifs du module</label>
+            <textarea class="module-description" placeholder="Programme, objectifs pédagogiques ou informations générales du module."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn add-session" type="button">+ Ajouter une date de formation</button>
+          </div>
+
+          <div class="sessions-container"></div>
+        </article>
+
+        <aside>
+          <section class="panel">
+            <p class="eyebrow" style="color:#64748b;">Aperçu</p>
+            <h2 class="module-heading">Formation</h2>
+            <div class="summary-card">
+              <small>Total des dates</small>
+              <strong class="session-count">0</strong>
+            </div>
+            <div class="summary-card">
+              <small>Prochaine session</small>
+              <strong class="next-session">Aucune date renseignée</strong>
+            </div>
+            <div class="session-list upcoming-list"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </template>
+
+  <template id="sessionTemplate">
+    <div class="session-card">
+      <div class="session-title-row">
+        <h3 class="session-heading">Date de formation</h3>
+        <button class="btn danger remove-session" type="button">Supprimer</button>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Date de formation</label>
+          <input class="session-date" type="date" />
+        </div>
+        <div class="field">
+          <label>SUIVI DES INSCRIPTIONS</label>
+          <div class="link-field-row">
+            <input class="session-link" type="url" placeholder="https://..." />
+            <a class="btn secondary link-access session-open-link" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Accéder</a>
+          </div>
+        </div>
+        <div class="field full">
+          <label>Lieu</label>
+          <input class="session-location" type="text" placeholder="Salle, adresse, campus ou visioconférence" />
+        </div>
+        <div class="field">
+          <label>Formateur 1</label>
+          <input class="session-trainer1" type="text" placeholder="Nom du premier formateur" />
+        </div>
+        <div class="field">
+          <label>Formateur 2</label>
+          <input class="session-trainer2" type="text" placeholder="Nom du second formateur" />
+        </div>
+        <div class="field full">
+          <label>Remarques de session</label>
+          <textarea class="session-notes" placeholder="Informations utiles pour cette date de formation."></textarea>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "enm-formations-html-v2";
+    const MODULE_COUNT = 10;
+    const viewNames = [
+      ...Array.from({ length: MODULE_COUNT }, (_, index) => `M${index + 1}`),
+      "Calendrier",
+      "Calendrier 365 jours",
+      "TACHES A REALISER"
+    ];
+
+    const monthNames = [
+      "janvier", "février", "mars", "avril", "mai", "juin",
+      "juillet", "août", "septembre", "octobre", "novembre", "décembre"
+    ];
+
+    const dayNames = ["dim", "lun", "mar", "mer", "jeu", "ven", "sam"];
+
+    const defaultData = () => ({
+      selectedYear: new Date().getFullYear(),
+      modules: Array.from({ length: MODULE_COUNT }, (_, index) => ({
+        id: `M${index + 1}`,
+        title: `Formation M${index + 1}`,
+        description: "",
+        sessions: []
+      })),
+      notes: [
+        { id: createId(), text: "Compléter les dates de formation", dueDate: "", createdAt: Date.now() },
+        { id: createId(), text: "Ajouter le suivi des inscriptions de chaque date", dueDate: "", createdAt: Date.now() },
+        { id: createId(), text: "Vérifier les lieux et les deux formateurs", dueDate: "", createdAt: Date.now() }
+      ]
+    });
+
+    let state = loadState();
+    let activeView = "M1";
+
+    const tabsEl = document.getElementById("tabs");
+    const viewsEl = document.getElementById("views");
+    const saveStatusEl = document.getElementById("saveStatus");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function createId() {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      return `id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function loadState() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) return defaultData();
+        const parsed = JSON.parse(stored);
+        const base = defaultData();
+        return {
+          selectedYear: parsed.selectedYear || base.selectedYear,
+          modules: base.modules.map((fallbackModule, index) => {
+            const savedModule = parsed.modules && parsed.modules[index] ? parsed.modules[index] : {};
+            return {
+              ...fallbackModule,
+              ...savedModule,
+              sessions: Array.isArray(savedModule.sessions) ? savedModule.sessions : []
+            };
+          }),
+          notes: Array.isArray(parsed.notes)
+            ? parsed.notes.map(note => ({
+                ...note,
+                text: note.text === "Ajouter les suivis des inscriptions de chaque date"
+                  ? "Ajouter le suivi des inscriptions de chaque date"
+                  : note.text,
+                dueDate: note.dueDate || ""
+              }))
+            : base.notes
+        };
+      } catch (error) {
+        return defaultData();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      saveStatusEl.textContent = "● Sauvegardé";
+      window.clearTimeout(saveState.timer);
+      saveState.timer = window.setTimeout(() => {
+        saveStatusEl.textContent = "● Synchronisé";
+      }, 1100);
+      updateStats();
+    }
+
+    function normaliseUrl(url) {
+      if (!url) return "";
+      return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+    }
+
+    function toDateObject(dateString) {
+      if (!dateString) return null;
+      return new Date(`${dateString}T12:00:00`);
+    }
+
+    function formatDate(dateString) {
+      const date = toDateObject(dateString);
+      if (!date) return "Date à définir";
+      return date.toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function formatShortDate(dateString) {
+      const date = toDateObject(dateString);
+      if (!date) return "À définir";
+      return date.toLocaleDateString("fr-FR", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getAllSessions() {
+      return state.modules.flatMap(module =>
+        module.sessions.map((session, index) => ({
+          ...session,
+          sessionIndex: index,
+          moduleId: module.id,
+          moduleTitle: module.title
+        }))
+      );
+    }
+
+    function getSortedSessions() {
+      return getAllSessions().sort((a, b) => {
+        if (!a.date && !b.date) return a.moduleId.localeCompare(b.moduleId, "fr", { numeric: true });
+        if (!a.date) return 1;
+        if (!b.date) return -1;
+        return a.date.localeCompare(b.date) || a.moduleId.localeCompare(b.moduleId, "fr", { numeric: true });
+      });
+    }
+
+    function render() {
+      renderTabs();
+      renderViews();
+      updateStats();
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      viewNames.forEach(name => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tab-btn${activeView === name ? " active" : ""}`;
+        btn.textContent = name;
+        btn.addEventListener("click", () => {
+          activeView = name;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderViews() {
+      viewsEl.innerHTML = "";
+      state.modules.forEach(module => renderModuleView(module));
+      renderSummaryCalendarView();
+      renderYearCalendarView();
+      renderNotesView();
+    }
+
+    function renderModuleView(module) {
+      const template = document.getElementById("moduleTemplate");
+      const node = template.content.firstElementChild.cloneNode(true);
+      node.classList.toggle("active", activeView === module.id);
+      node.dataset.view = module.id;
+
+      const titleInput = node.querySelector(".module-title");
+      const descriptionInput = node.querySelector(".module-description");
+      const sessionsContainer = node.querySelector(".sessions-container");
+      const heading = node.querySelector(".module-heading");
+      const sessionCount = node.querySelector(".session-count");
+      const nextSession = node.querySelector(".next-session");
+      const upcomingList = node.querySelector(".upcoming-list");
+
+      titleInput.value = module.title;
+      descriptionInput.value = module.description || "";
+      heading.textContent = `${module.id} — ${module.title}`;
+      sessionCount.textContent = module.sessions.length;
+
+      titleInput.addEventListener("input", event => {
+        module.title = event.target.value;
+        heading.textContent = `${module.id} — ${module.title}`;
+        saveState();
+      });
+
+      descriptionInput.addEventListener("input", event => {
+        module.description = event.target.value;
+        saveState();
+      });
+
+      node.querySelector(".add-session").addEventListener("click", () => {
+        module.sessions.push({
+          id: createId(),
+          date: "",
+          link: "",
+          location: "",
+          trainer1: "",
+          trainer2: "",
+          notes: ""
+        });
+        saveState();
+        render();
+      });
+
+      if (module.sessions.length === 0) {
+        sessionsContainer.innerHTML = `<div class="empty-state">Aucune date de formation créée pour ${module.id}. Cliquez sur « Ajouter une date de formation ».</div>`;
+      } else {
+        module.sessions.forEach((session, index) => {
+          sessionsContainer.appendChild(renderSessionCard(module, session, index));
+        });
+      }
+
+      const datedSessions = module.sessions
+        .filter(session => session.date)
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      nextSession.textContent = datedSessions.length ? formatDate(datedSessions[0].date) : "Aucune date renseignée";
+      upcomingList.innerHTML = datedSessions.length
+        ? datedSessions.map(session => {
+            const href = normaliseUrl(session.link);
+            const dateLabel = formatDate(session.date);
+            return `
+              <div class="session-pill">
+                <strong>${escapeHtml(dateLabel)}</strong>
+                <div>${escapeHtml(session.location || "Lieu à compléter")}</div>
+                <small>${escapeHtml(session.trainer1 || "Formateur 1 à compléter")} — ${escapeHtml(session.trainer2 || "Formateur 2 à compléter")}</small>
+                ${href ? `<a class="tracking-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">SUIVI DES INSCRIPTIONS ↗</a>` : `<small style="display:block; margin-top:8px;">Suivi des inscriptions à compléter</small>`}
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty-state">Les prochaines sessions apparaîtront ici.</div>`;
+
+      viewsEl.appendChild(node);
+    }
+
+    function renderSessionCard(module, session, index) {
+      const template = document.getElementById("sessionTemplate");
+      const node = template.content.firstElementChild.cloneNode(true);
+      node.querySelector(".session-heading").textContent = `Date de formation n°${index + 1}`;
+
+      const fieldMap = {
+        date: ".session-date",
+        link: ".session-link",
+        location: ".session-location",
+        trainer1: ".session-trainer1",
+        trainer2: ".session-trainer2",
+        notes: ".session-notes"
+      };
+
+      const openLink = node.querySelector(".session-open-link");
+      const updateOpenLink = () => {
+        const href = normaliseUrl(session.link);
+        if (href) {
+          openLink.href = href;
+          openLink.removeAttribute("aria-disabled");
+          openLink.textContent = "Accéder";
+        } else {
+          openLink.href = "#";
+          openLink.setAttribute("aria-disabled", "true");
+          openLink.textContent = "À compléter";
+        }
+      };
+
+      Object.entries(fieldMap).forEach(([key, selector]) => {
+        const field = node.querySelector(selector);
+        field.value = session[key] || "";
+        field.addEventListener("input", event => {
+          session[key] = event.target.value;
+          if (key === "link") updateOpenLink();
+          saveState();
+        });
+      });
+
+      updateOpenLink();
+
+      node.querySelector(".remove-session").addEventListener("click", () => {
+        const confirmed = window.confirm("Supprimer cette date de formation ?");
+        if (!confirmed) return;
+        module.sessions = module.sessions.filter(item => item.id !== session.id);
+        saveState();
+        render();
+      });
+
+      return node;
+    }
+
+    function renderSummaryCalendarView() {
+      const section = document.createElement("section");
+      section.className = `view${activeView === "Calendrier" ? " active" : ""}`;
+      section.innerHTML = `
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow" style="color:#64748b;">Vue globale</p>
+              <h2>Calendrier synthétique des formations</h2>
+              <p style="color:#64748b; margin-bottom:0;">Toutes les dates créées dans les onglets M1 à M10 sont reprises automatiquement.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Module</th>
+                  <th>Formation</th>
+                  <th>Date</th>
+                  <th>Lieu</th>
+                  <th>Formateur 1</th>
+                  <th>Formateur 2</th>
+                  <th>SUIVI DES INSCRIPTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="summaryRows"></tbody>
+            </table>
+          </div>
+        </article>
+      `;
+
+      const rows = section.querySelector("#summaryRows");
+      const sessions = getSortedSessions();
+      rows.innerHTML = sessions.length ? sessions.map(session => {
+        const href = normaliseUrl(session.link);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(session.moduleId)}</strong></td>
+            <td>${escapeHtml(session.moduleTitle)}</td>
+            <td>${escapeHtml(formatDate(session.date))}</td>
+            <td>${escapeHtml(session.location || "À compléter")}</td>
+            <td>${escapeHtml(session.trainer1 || "À compléter")}</td>
+            <td>${escapeHtml(session.trainer2 || "À compléter")}</td>
+            <td>${href ? `<a class="tracking-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Accéder au suivi ↗</a>` : "À compléter"}</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="7">Aucune date de formation créée.</td></tr>`;
+
+      viewsEl.appendChild(section);
+    }
+
+    function renderYearCalendarView() {
+      const section = document.createElement("section");
+      section.className = `view${activeView === "Calendrier 365 jours" ? " active" : ""}`;
+      section.innerHTML = `
+        <article class="panel">
+          <div class="calendar-tools">
+            <div>
+              <p class="eyebrow" style="color:#64748b;">Calendrier annuel</p>
+              <h2>Calendrier de 365 jours</h2>
+              <p style="color:#64748b; margin-bottom:0;">Chaque case représente un jour. Les cases bleues contiennent une ou plusieurs formations.</p>
+            </div>
+            <div class="field">
+              <label>Année affichée</label>
+              <input id="yearInput" type="number" min="2000" max="2100" value="${state.selectedYear}" />
+            </div>
+          </div>
+          <div id="yearCalendar"></div>
+        </article>
+      `;
+
+      const yearInput = section.querySelector("#yearInput");
+      yearInput.addEventListener("change", event => {
+        const value = Number(event.target.value);
+        if (!Number.isFinite(value) || value < 2000 || value > 2100) return;
+        state.selectedYear = value;
+        saveState();
+        render();
+      });
+
+      const calendar = section.querySelector("#yearCalendar");
+      calendar.innerHTML = buildYearCalendarHtml(state.selectedYear);
+      viewsEl.appendChild(section);
+    }
+
+    function buildYearCalendarHtml(year) {
+      const sessionsByDate = getAllSessions().reduce((map, session) => {
+        if (!session.date) return map;
+        if (!map[session.date]) map[session.date] = [];
+        map[session.date].push(session);
+        return map;
+      }, {});
+
+      let html = "";
+      for (let month = 0; month < 12; month++) {
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        html += `<section class="month-section"><h3 class="month-title">${monthNames[month]} ${year}</h3><div class="calendar-grid">`;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const date = new Date(year, month, day, 12, 0, 0);
+          const dateKey = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const sessions = sessionsByDate[dateKey] || [];
+          const hasTraining = sessions.length > 0;
+          html += `
+            <div class="day-cell${hasTraining ? " has-training" : ""}">
+              <div class="day-head">
+                <span>${String(day).padStart(2, "0")}</span>
+                <span class="day-week">${dayNames[date.getDay()]}</span>
+              </div>
+              ${sessions.map(session => {
+                const href = normaliseUrl(session.link);
+                const content = `<span>${escapeHtml(session.moduleId)}</span>${escapeHtml(session.moduleTitle)}`;
+                return href
+                  ? `<a class="day-training" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${content}</a>`
+                  : `<div class="day-training">${content}</div>`;
+              }).join("")}
+            </div>
+          `;
+        }
+
+        html += `</div></section>`;
+      }
+
+      return html;
+    }
+
+    function renderNotesView() {
+      const section = document.createElement("section");
+      section.className = `view${activeView === "TACHES A REALISER" ? " active" : ""}`;
+      section.innerHTML = `
+        <div class="notes-layout">
+          <article class="panel">
+            <p class="eyebrow" style="color:#64748b;">Suivi opérationnel</p>
+            <h2>TACHES A REALISER</h2>
+            <p style="color:#64748b;">Une tâche cochée comme effectuée disparaît automatiquement de la liste.</p>
+            <div class="field-grid">
+              <div class="field">
+                <label>Nouvelle tâche</label>
+                <input id="newNoteInput" type="text" placeholder="Ex. Confirmer la salle pour M3" />
+              </div>
+              <div class="field">
+                <label>Avant le</label>
+                <input id="newNoteDueDateInput" type="date" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn" id="addNoteBtn" type="button">+ Ajouter la tâche</button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow" style="color:#64748b;">Tâches restantes</p>
+                <h2>${state.notes.length}</h2>
+              </div>
+            </div>
+            <div id="notesList"></div>
+          </article>
+        </div>
+      `;
+
+      const input = section.querySelector("#newNoteInput");
+      const dueDateInput = section.querySelector("#newNoteDueDateInput");
+      const addBtn = section.querySelector("#addNoteBtn");
+      const notesList = section.querySelector("#notesList");
+
+      const addNote = () => {
+        const text = input.value.trim();
+        if (!text) return;
+        state.notes.push({ id: createId(), text, dueDate: dueDateInput.value || "", createdAt: Date.now() });
+        input.value = "";
+        dueDateInput.value = "";
+        saveState();
+        render();
+      };
+
+      addBtn.addEventListener("click", addNote);
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") addNote();
+      });
+
+      if (state.notes.length === 0) {
+        notesList.innerHTML = `<div class="empty-state"><strong>Toutes les tâches sont effectuées.</strong><br>La liste est vide.</div>`;
+      } else {
+        notesList.innerHTML = state.notes.map(note => `
+          <div class="note-item" data-note-id="${escapeHtml(note.id)}">
+            <input class="note-checkbox" type="checkbox" title="Marquer comme effectuée" />
+            <div class="note-content">
+              <p>${escapeHtml(note.text)}</p>
+              <small class="note-deadline">Avant le : ${escapeHtml(note.dueDate ? formatShortDate(note.dueDate) : "À définir")}</small>
+            </div>
+            <button class="btn danger delete-note" type="button">Supprimer</button>
+          </div>
+        `).join("");
+
+        notesList.querySelectorAll(".note-checkbox").forEach(checkbox => {
+          checkbox.checked = false;
+          checkbox.addEventListener("change", event => {
+            if (!event.target.checked) return;
+            const item = event.target.closest(".note-item");
+            const id = item.dataset.noteId;
+            item.classList.add("completed");
+            state.notes = state.notes.filter(note => note.id !== id);
+            saveState();
+            window.setTimeout(render, 180);
+          });
+        });
+
+        notesList.querySelectorAll(".delete-note").forEach(btn => {
+          btn.addEventListener("click", event => {
+            const item = event.target.closest(".note-item");
+            const id = item.dataset.noteId;
+            state.notes = state.notes.filter(note => note.id !== id);
+            saveState();
+            render();
+          });
+        });
+      }
+
+      viewsEl.appendChild(section);
+    }
+
+    function updateStats() {
+      const modulesReady = state.modules.filter(module => module.sessions.length > 0).length;
+      const sessions = getAllSessions();
+      document.getElementById("statModules").textContent = `${modulesReady}/10`;
+      document.getElementById("statSessions").textContent = sessions.length;
+      document.getElementById("statNotes").textContent = state.notes.length;
+    }
+
+    resetBtn.addEventListener("click", () => {
+      const confirmed = window.confirm("Voulez-vous vraiment réinitialiser toute l'application ENM FORMATION ?");
+      if (!confirmed) return;
+      state = defaultData();
+      activeView = "M1";
+      saveState();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
